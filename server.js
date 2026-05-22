@@ -1,0 +1,15 @@
+const express = require("express");
+const cors = require("cors");
+
+const foodRoutes = require("./routes/foodRoutes");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/foods", foodRoutes);
+
+app.listen(3000, () => {
+    console.log("Server Running on Port 3000");
+});
